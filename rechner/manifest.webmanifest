@@ -1,0 +1,26 @@
+{
+  "name": "Taschenrechner",
+  "short_name": "Rechner",
+  "description": "Moderner Taschenrechner mit Papierrolle, Klammern, Punkt-vor-Strich und Offline-Unterstützung.",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f4f8",
+  "theme_color": "#4f46e5",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

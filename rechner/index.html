@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Moderner Taschenrechner mit Papierrolle, Klammern, Punkt-vor-Strich und Offline-Unterstützung.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Taschenrechner</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <section class="calculator" aria-label="Taschenrechner">
+      <section class="tape" aria-label="Papierrolle">
+        <div class="tape-header">
+          <span class="tape-title">Papierrolle</span>
+          <button
+            type="button"
+            id="clear-tape"
+            class="tape-clear"
+            aria-label="Papierrolle leeren"
+            disabled
+          >Leeren</button>
+        </div>
+        <div
+          id="tape-list"
+          class="tape-list"
+          role="log"
+          aria-label="Berechnungsverlauf"
+          tabindex="0"
+        >
+          <p class="tape-empty">Noch keine Berechnungen</p>
+        </div>
+      </section>
+
+      <div class="display" aria-label="Anzeige">
+        <div id="expression" class="display-expression" aria-hidden="true"></div>
+        <output
+          id="display"
+          class="display-value"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >0</output>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Tastenfeld">
+        <button
+          type="button"
+          class="key key--utility key--compact key--clear"
+          data-action="clear"
+          aria-label="Alles löschen (C)"
+        >C</button>
+        <button
+          type="button"
+          class="key key--utility key--compact"
+          data-paren="("
+          aria-label="Klammer auf"
+        >(</button>
+        <button
+          type="button"
+          class="key key--utility key--compact"
+          data-paren=")"
+          aria-label="Klammer zu"
+        >)</button>
+        <button
+          type="button"
+          class="key key--utility key--compact"
+          data-action="backspace"
+          aria-label="Letztes Zeichen löschen"
+        >⌫</button>
+
+        <button type="button" class="key key--digit" data-digit="7">7</button>
+        <button type="button" class="key key--digit" data-digit="8">8</button>
+        <button type="button" class="key key--digit" data-digit="9">9</button>
+        <button
+          type="button"
+          class="key key--operator"
+          data-operator="/"
+          aria-label="Geteilt durch"
+        >÷</button>
+
+        <button type="button" class="key key--digit" data-digit="4">4</button>
+        <button type="button" class="key key--digit" data-digit="5">5</button>
+        <button type="button" class="key key--digit" data-digit="6">6</button>
+        <button
+          type="button"
+          class="key key--operator"
+          data-operator="*"
+          aria-label="Mal"
+        >×</button>
+
+        <button type="button" class="key key--digit" data-digit="1">1</button>
+        <button type="button" class="key key--digit" data-digit="2">2</button>
+        <button type="button" class="key key--digit" data-digit="3">3</button>
+        <button
+          type="button"
+          class="key key--operator"
+          data-operator="-"
+          aria-label="Minus"
+        >−</button>
+
+        <button
+          type="button"
+          class="key key--utility key--sign"
+          data-action="toggle-sign"
+          aria-label="Vorzeichen wechseln (Option/Alt + Minus)"
+          aria-keyshortcuts="Alt+-"
+          title="Vorzeichen wechseln (⌥/Alt + −)"
+        >+/-</button>
+        <button type="button" class="key key--digit" data-digit="0">0</button>
+        <button
+          type="button"
+          class="key key--digit"
+          data-action="decimal"
+          aria-label="Dezimalzeichen"
+        >,</button>
+        <button
+          type="button"
+          class="key key--operator"
+          data-operator="+"
+          aria-label="Plus"
+        >+</button>
+
+        <button
+          type="button"
+          class="key key--equals key--full"
+          data-action="equals"
+          aria-label="Gleich"
+        >=</button>
+      </div>
+
+      <footer class="keyboard-hint" aria-label="Tastaturkürzel">
+        <span>Tastatur:</span>
+        <kbd>0–9</kbd>
+        <kbd>+ − * /</kbd>
+        <kbd>( )</kbd>
+        <kbd>,</kbd>
+        <kbd title="Vorzeichen wechseln">⌥/Alt + −</kbd>
+        <kbd>⏎</kbd>
+        <kbd>⌫</kbd>
+        <kbd>Esc</kbd>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
